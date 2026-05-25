@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>शेरपुर गाँव — डिजिटल चौपाल</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi:ital@0;1&family=Hind:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --forest:   #0a2e12;
+  --forest2:  #0f3d19;
+  --forest3:  #165926;
+  --leaf:     #1e8040;
+  --leaf2:    #27a855;
+  --mint:     #4fd87a;
+  --pale:     #e6f5ec;
+  --pale2:    #d0ecda;
+  --amber:    #c97a08;
+  --amber2:   #f09c1a;
+  --amber-pale:#fff4d9;
+  --saffron:  #e55e10;
+  --cream:    #faf8f3;
+  --cream2:   #f2efe5;
+  --ivory:    #fffdf7;
+  --white:    #ffffff;
+  --text:     #191710;
+  --text2:    #3d3928;
+  --text3:    #847d6a;
+  --border:   rgba(0,0,0,0.07);
+  --border2:  rgba(0,0,0,0.12);
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.06), 0 0 0 1px rgba(0,0,0,0.04);
+  --shadow:    0 4px 16px rgba(0,0,0,0.09), 0 0 0 1px rgba(0,0,0,0.05);
+  --shadow-lg: 0 10px 40px rgba(0,0,0,0.14), 0 0 0 1px rgba(0,0,0,0.06);
+  --radius:   20px;
+  --radius-sm:12px;
+  --header-h: 64px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Hind',sans-serif;background:var(--cream);color:var(--text);min-height:100vh;overflow-x:hidden;}
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:var(--cream2);}
+::-webkit-scrollbar-thumb{background:var(--leaf);border-radius:10px;}
+
+/* ══ HERO ══ */
+.hero{background:var(--forest);position:relative;overflow:hidden;}
+.hero-backdrop{position:absolute;inset:0;pointer-events:none;opacity:0.07;
+  background-image:repeating-linear-gradient(0deg,transparent,transparent 22px,rgba(255,255,255,0.6) 22px,rgba(255,255,255,0.6) 23px),repeating-linear-gradient(90deg,transparent,transparent 22px,rgba(255,255,255,0.6) 22px,rgba(255,255,255,0.6) 23px);}
+.hero-glow1{position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(39,168,85,0.25) 0%,transparent 65%);top:-120px;right:-60px;pointer-events:none;}
+.hero-glow2{position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(240,156,26,0.18) 0%,transparent 65%);top:-80px;left:10%;pointer-events:none;}
+
+/* TOPBAR */
+.topbar{position:sticky;top:0;z-index:200;background:rgba(10,46,18,0.97);backdrop-filter:blur(14px) saturate(1.6);border-bottom:1px solid rgba(255,255,255,0.07);height:var(--header-h);display:flex;align-items:center;padding:0 18px;gap:12px;}
+.logo-wrap{width:42px;height:42px;flex-shrink:0;border-radius:50%;background:linear-gradient(135deg,var(--leaf2),var(--amber2));display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2.5px rgba(255,255,255,0.15),0 4px 14px rgba(0,0,0,0.4);position:relative;overflow:hidden;}
+.logo-wrap::after{content:'';position:absolute;inset:-5px;border-radius:50%;border:1.5px dashed rgba(255,255,255,0.2);animation:rotateDash 14s linear infinite;}
+@keyframes rotateDash{to{transform:rotate(360deg);}}
+.logo-svg{width:26px;height:26px;position:relative;z-index:1;}
+.logo-text{flex:1;}
+.logo-text h1{font-family:'Baloo 2',cursive;font-size:18px;font-weight:800;color:#fff;line-height:1;letter-spacing:-0.2px;}
+.logo-text p{font-size:10.5px;color:rgba(255,255,255,0.45);margin-top:3px;letter-spacing:0.4px;}
+.topbar-actions{display:flex;gap:7px;margin-left:auto;}
+.tb-btn{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.65);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;transition:all 0.2s;position:relative;}
+.tb-btn:hover{background:rgba(255,255,255,0.14);color:#fff;}
+.tb-badge{position:absolute;top:-4px;right:-4px;width:16px;height:16px;border-radius:50%;background:var(--saffron);color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid var(--forest);}
+
+/* HERO BANNER */
+.hero-banner{display:flex;align-items:center;gap:16px;padding:18px 20px 0;position:relative;z-index:2;}
+.village-badge{background:linear-gradient(135deg,rgba(255,255,255,0.07),rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:10px 14px;flex-shrink:0;text-align:center;}
+.vb-emoji{font-size:28px;display:block;}
+.vb-label{font-size:9px;color:rgba(255,255,255,0.4);letter-spacing:0.8px;text-transform:uppercase;margin-top:3px;}
+.hero-text h2{font-family:'Tiro Devanagari Hindi',serif;font-size:22px;color:#fff;font-weight:400;line-height:1.3;}
+.hero-text p{font-size:12px;color:rgba(255,255,255,0.45);margin-top:4px;}
+
+/* STATS STRIP */
+.stats-strip{display:flex;overflow-x:auto;scrollbar-width:none;border-top:1px solid rgba(255,255,255,0.06);margin-top:14px;position:relative;z-index:2;}
+.stats-strip::-webkit-scrollbar{display:none;}
+.sstat{flex:1;min-width:72px;display:flex;flex-direction:column;align-items:center;padding:10px 6px;border-right:1px solid rgba(255,255,255,0.05);cursor:pointer;transition:background 0.18s;user-select:none;}
+.sstat:last-child{border-right:none;}
+.sstat:hover{background:rgba(255,255,255,0.04);}
+.sstat.active{background:rgba(39,168,85,0.12);}
+.sstat.active .sn{color:var(--mint);}
+.sn{font-family:'Baloo 2',cursive;font-size:17px;font-weight:700;color:#fff;line-height:1;}
+.sl{font-size:9.5px;color:rgba(255,255,255,0.4);margin-top:2px;white-space:nowrap;}
+
+/* NAV TABS */
+.navwrap{background:var(--ivory);border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none;}
+.navwrap::-webkit-scrollbar{display:none;}
+.navtabs{display:flex;padding:0 14px;min-width:max-content;}
+.ntab{display:flex;align-items:center;gap:5px;padding:10px 14px;font-size:13px;font-family:'Hind',sans-serif;font-weight:600;color:var(--text3);cursor:pointer;border-bottom:2.5px solid transparent;transition:all 0.2s;white-space:nowrap;user-select:none;}
+.ntab:hover{color:var(--leaf);}
+.ntab.active{color:var(--forest2);border-bottom-color:var(--leaf);}
+.nc{background:var(--pale);color:var(--leaf);font-size:10px;font-weight:700;padding:1px 7px;border-radius:20px;}
+.ntab.active .nc{background:var(--leaf);color:#fff;}
+
+/* ══ LAYOUT ══ */
+.layout{display:flex;max-width:1080px;margin:0 auto;padding:20px 14px;gap:20px;align-items:flex-start;}
+
+/* SIDEBAR */
+.sidebar{width:256px;flex-shrink:0;display:flex;flex-direction:column;gap:14px;position:sticky;top:calc(var(--header-h) + 8px);}
+@media(max-width:780px){.sidebar{display:none;}}
+
+.scard{background:var(--ivory);border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow-sm);overflow:hidden;}
+.scard-title{font-family:'Baloo 2',cursive;font-size:11px;font-weight:700;color:var(--text3);padding:11px 14px 8px;border-bottom:1px solid var(--border);letter-spacing:0.7px;text-transform:uppercase;}
+
+/* WEATHER */
+.weather-card{background:linear-gradient(135deg,var(--forest) 0%,var(--forest3) 60%,#1a6635 100%);border-radius:var(--radius);border:1px solid rgba(255,255,255,0.08);padding:16px;box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,0.07);position:relative;overflow:hidden;}
+.weather-card::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='28' fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='1'/%3E%3C/svg%3E") center/60px;}
+.wth-top{display:flex;align-items:flex-start;justify-content:space-between;position:relative;}
+.wth-emoji{font-size:42px;line-height:1;}
+.wth-temp{font-family:'Baloo 2',cursive;font-size:36px;font-weight:700;color:#fff;line-height:1;}
+.wth-desc{font-size:12px;color:rgba(255,255,255,0.55);margin-top:3px;}
+.wth-loc{font-size:10.5px;color:rgba(255,255,255,0.35);margin-top:10px;position:relative;}
+
+/* VILLAGE INFO */
+.vinfo-row{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--border);font-size:13px;}
+.vinfo-row:last-child{border-bottom:none;}
+.vi-icon{width:28px;height:28px;border-radius:8px;background:var(--pale);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;}
+.vi-val{color:var(--text2);font-weight:600;font-size:13px;}
+.vi-label{color:var(--text3);font-size:11px;}
+
+/* ACTIVE USERS */
+.active-wrap{padding:10px 12px;}
+.upill{display:inline-flex;align-items:center;gap:5px;background:var(--pale);border-radius:20px;padding:4px 10px 4px 6px;margin:3px;font-size:12px;color:var(--forest2);font-weight:500;}
+.udot{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 2px rgba(79,216,122,0.25);animation:blink 2s ease infinite;flex-shrink:0;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.35;}}
+
+/* FESTIVALS */
+.fest-item{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--border);}
+.fest-item:last-child{border-bottom:none;}
+.fest-date{background:var(--amber-pale);color:var(--amber);font-family:'Baloo 2',cursive;font-weight:700;font-size:11px;border-radius:8px;padding:4px 8px;text-align:center;min-width:42px;line-height:1.2;}
+.fest-name{font-weight:600;font-size:13px;color:var(--text);}
+.fest-sub{font-size:11px;color:var(--text3);}
+
+/* ════ HINDI CALENDAR ════ */
+.cal-card{background:var(--ivory);border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow-sm);overflow:hidden;}
+.cal-header{background:linear-gradient(135deg,var(--forest2),var(--forest3));padding:12px 14px;display:flex;align-items:center;justify-content:space-between;}
+.cal-month-name{font-family:'Baloo 2',cursive;font-size:14px;font-weight:700;color:#fff;}
+.cal-samvat{font-size:10px;color:rgba(255,255,255,0.5);margin-top:2px;}
+.cal-nav{background:none;border:none;color:rgba(255,255,255,0.7);cursor:pointer;font-size:16px;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:background 0.18s;}
+.cal-nav:hover{background:rgba(255,255,255,0.15);color:#fff;}
+.cal-grid{padding:8px 10px 10px;}
+.cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;margin-bottom:4px;}
+.cal-wd{font-size:9.5px;font-weight:700;color:var(--text3);padding:3px 0;letter-spacing:0.3px;}
+.cal-wd:first-child{color:#e55e10;}
+.cal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;}
+.cal-day{text-align:center;border-radius:8px;padding:4px 2px;cursor:pointer;transition:background 0.15s;position:relative;}
+.cal-day:hover{background:var(--pale);}
+.cal-day.today{background:var(--leaf2);}
+.cal-day.today .cd-eng{color:#fff;}
+.cal-day.today .cd-hin{color:rgba(255,255,255,0.75);}
+.cal-day.has-event{background:var(--amber-pale);}
+.cal-day.has-event .cd-eng{color:var(--amber);}
+.cal-day.other-month .cd-eng{color:rgba(0,0,0,0.2);}
+.cal-day.sunday .cd-eng{color:var(--saffron);}
+.cal-day.today.sunday .cd-eng{color:#fff;}
+.cd-eng{font-family:'Baloo 2',cursive;font-size:13px;font-weight:600;color:var(--text2);line-height:1.2;}
+.cd-hin{font-size:8.5px;color:var(--text3);line-height:1.2;}
+.cal-dot{width:4px;height:4px;border-radius:50%;background:var(--amber);margin:1px auto 0;}
+.cal-tithi{background:var(--pale);padding:6px 12px;font-size:11px;color:var(--forest);font-weight:500;display:flex;align-items:center;gap:5px;}
+
+/* ════ BUSINESS DIRECTORY ════ */
+.biz-section{background:var(--ivory);border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow-sm);overflow:hidden;}
+.biz-header{background:linear-gradient(135deg,#3a1f06,#5e3010);padding:12px 14px;display:flex;align-items:center;justify-content:space-between;}
+.biz-title{font-family:'Baloo 2',cursive;font-size:14px;font-weight:700;color:#fff;}
+.biz-add-btn{background:var(--amber2);color:#fff;border:none;border-radius:20px;padding:5px 12px;font-family:'Hind',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:all 0.18s;}
+.biz-add-btn:hover{background:var(--amber);transform:scale(1.03);}
+.biz-list{max-height:280px;overflow-y:auto;}
+.biz-item{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-bottom:1px solid var(--border);transition:background 0.15s;cursor:pointer;}
+.biz-item:last-child{border-bottom:none;}
+.biz-item:hover{background:var(--cream);}
+.biz-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;background:var(--amber-pale);}
+.biz-name{font-family:'Baloo 2',cursive;font-size:13px;font-weight:700;color:var(--text);line-height:1.2;}
+.biz-cat{font-size:11px;color:var(--amber);font-weight:600;margin-top:1px;}
+.biz-owner{font-size:11px;color:var(--text3);}
+.biz-phone{font-size:11.5px;color:var(--leaf);font-weight:600;margin-top:2px;}
+
+/* ADD BUSINESS MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:500;backdrop-filter:blur(4px);align-items:center;justify-content:center;}
+.modal-overlay.open{display:flex;}
+.modal-box{background:var(--ivory);border-radius:var(--radius);width:min(420px,92vw);box-shadow:var(--shadow-lg);animation:modalPop 0.3s cubic-bezier(0.34,1.2,0.64,1);}
+@keyframes modalPop{from{opacity:0;transform:scale(0.92);}to{opacity:1;transform:scale(1);}}
+.modal-hdr{background:linear-gradient(135deg,var(--forest2),var(--forest3));padding:16px 18px;border-radius:var(--radius) var(--radius) 0 0;display:flex;align-items:center;justify-content:space-between;}
+.modal-title{font-family:'Baloo 2',cursive;font-size:16px;font-weight:700;color:#fff;}
+.modal-close{background:none;border:none;color:rgba(255,255,255,0.65);cursor:pointer;font-size:20px;line-height:1;}
+.modal-body{padding:18px;}
+.mfield{margin-bottom:12px;}
+.mfield label{display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:4px;}
+.minp{width:100%;border:1.5px solid var(--border2);border-radius:10px;padding:8px 12px;font-family:'Hind',sans-serif;font-size:14px;color:var(--text);background:var(--cream);outline:none;transition:border-color 0.2s;}
+.minp:focus{border-color:var(--leaf);}
+.msel{width:100%;border:1.5px solid var(--border2);border-radius:10px;padding:8px 12px;font-family:'Hind',sans-serif;font-size:14px;color:var(--text2);background:var(--cream);outline:none;cursor:pointer;}
+.modal-footer{padding:0 18px 18px;display:flex;gap:8px;}
+.msubmit{flex:1;background:var(--forest2);color:#fff;border:none;border-radius:24px;padding:11px;font-family:'Baloo 2',cursive;font-size:14px;font-weight:700;cursor:pointer;transition:all 0.2s;}
+.msubmit:hover{background:var(--forest3);}
+.mcancel{background:var(--cream2);color:var(--text2);border:none;border-radius:24px;padding:11px 18px;font-family:'Hind',sans-serif;font-size:14px;font-weight:500;cursor:pointer;}
+
+/* ══ FEED ══ */
+.feed{flex:1;min-width:0;display:flex;flex-direction:column;gap:14px;}
+.search-bar{background:var(--ivory);border:1px solid var(--border2);border-radius:var(--radius);padding:10px 16px;display:flex;align-items:center;gap:10px;box-shadow:var(--shadow-sm);transition:box-shadow 0.2s,border-color 0.2s;}
+.search-bar:focus-within{border-color:var(--leaf);box-shadow:var(--shadow),0 0 0 3px rgba(30,128,64,0.1);}
+.search-icon{font-size:15px;color:var(--text3);}
+.search-inp{flex:1;border:none;font-family:'Hind',sans-serif;font-size:14px;color:var(--text);background:transparent;outline:none;}
+.search-inp::placeholder{color:var(--text3);}
+.search-clear{font-size:12px;color:var(--text3);cursor:pointer;padding:2px 8px;border-radius:10px;background:var(--cream2);}
+.trending{background:var(--ivory);border:1px solid var(--border);border-radius:var(--radius);padding:12px 16px;box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;}
+.trending::-webkit-scrollbar{display:none;}
+.trend-label{font-size:10.5px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.6px;white-space:nowrap;}
+.ttag{background:var(--cream2);border:1px solid var(--border2);border-radius:20px;padding:5px 12px;font-size:12px;font-weight:600;color:var(--forest2);white-space:nowrap;cursor:pointer;transition:all 0.18s;}
+.ttag:hover{background:var(--pale);border-color:var(--leaf);}
+
+/* COMPOSER */
+.composer{background:var(--ivory);border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow-sm);overflow:hidden;transition:box-shadow 0.25s;}
+.composer:focus-within{box-shadow:var(--shadow-lg);}
+.comp-top{display:flex;align-items:flex-start;gap:12px;padding:16px 16px 10px;}
+.me-avi{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--leaf),var(--mint));display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;border:2px solid var(--pale);}
+.comp-right{flex:1;display:flex;flex-direction:column;gap:8px;}
+.name-row{display:flex;gap:8px;}
+.name-inp{flex:1;border:1.5px solid var(--border2);border-radius:22px;padding:7px 14px;font-family:'Hind',sans-serif;font-size:13px;font-weight:500;color:var(--text);background:var(--cream);outline:none;transition:all 0.2s;}
+.name-inp:focus{border-color:var(--leaf);background:#fff;}
+.name-inp::placeholder{color:var(--text3);}
+.mood-sel{border:1.5px solid var(--border2);border-radius:22px;padding:7px 10px;font-family:'Hind',sans-serif;font-size:13px;color:var(--text2);background:var(--cream);outline:none;cursor:pointer;transition:all 0.2s;}
+.mood-sel:focus{border-color:var(--leaf);}
+.post-ta{width:100%;border:none;font-family:'Hind',sans-serif;font-size:15px;line-height:1.75;color:var(--text);resize:none;outline:none;background:transparent;min-height:72px;max-height:200px;}
+.post-ta::placeholder{color:var(--text3);}
+.cat-strip{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 10px;}
+.cchip{display:flex;align-items:center;gap:4px;padding:5px 12px;border-radius:22px;font-size:12px;font-family:'Hind',sans-serif;font-weight:600;cursor:pointer;border:1.5px solid var(--border2);color:var(--text3);background:var(--cream);transition:all 0.18s;user-select:none;}
+.cchip:hover:not(.sel){border-color:var(--leaf);color:var(--leaf);}
+.cchip.sel{background:var(--forest2);color:#fff;border-color:var(--forest2);box-shadow:0 2px 8px rgba(15,61,25,0.3);}
+.media-prev{margin:0 16px 10px;border-radius:12px;overflow:hidden;position:relative;}
+.media-prev img{width:100%;max-height:220px;object-fit:cover;display:block;}
+.rm-media{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,0.55);color:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;backdrop-filter:blur(4px);transition:background 0.2s;}
+.rm-media:hover{background:rgba(200,0,0,0.7);}
+.poll-build{display:none;padding:0 16px 10px;}
+.pbuild-label{font-size:12px;font-weight:600;color:var(--text3);margin-bottom:6px;}
+.comp-bottom{display:flex;align-items:center;padding:10px 16px 14px;gap:8px;border-top:1px solid var(--border);}
+.media-btns{display:flex;gap:4px;}
+.mbtn{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--border2);background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--text2);transition:all 0.18s;}
+.mbtn:hover{background:var(--pale);border-color:var(--leaf);color:var(--leaf);}
+.char-wrap{flex:1;display:flex;align-items:center;gap:6px;}
+.ring-wrap{position:relative;width:28px;height:28px;}
+.ring-wrap svg{position:absolute;inset:0;transform:rotate(-90deg);}
+.ring-pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:var(--leaf);}
+.char-left{font-size:11px;color:var(--text3);}
+.submit-btn{background:var(--forest2);color:#fff;border:none;padding:9px 22px;border-radius:24px;font-family:'Baloo 2',cursive;font-size:14px;font-weight:700;cursor:pointer;transition:all 0.22s;display:flex;align-items:center;gap:6px;box-shadow:0 3px 12px rgba(10,46,18,0.35);}
+.submit-btn:hover{background:var(--forest3);transform:translateY(-1px);box-shadow:0 5px 18px rgba(10,46,18,0.42);}
+.feed-ctrl{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.fcnt{font-size:12px;color:var(--text3);}
+.sort-btns{display:flex;gap:4px;}
+.sbtn{padding:5px 12px;border-radius:20px;border:1.5px solid var(--border2);background:none;font-family:'Hind',sans-serif;font-size:12px;color:var(--text3);cursor:pointer;transition:all 0.18s;font-weight:500;}
+.sbtn.active{background:var(--forest2);color:#fff;border-color:var(--forest2);}
+.sbtn:hover:not(.active){border-color:var(--leaf);color:var(--leaf);}
+
+/* POST CARD */
+.pcard{background:var(--ivory);border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow-sm);overflow:hidden;animation:fadeUp 0.38s cubic-bezier(0.34,1.1,0.64,1) both;transition:box-shadow 0.25s,transform 0.25s;}
+.pcard:hover{box-shadow:var(--shadow-lg);transform:translateY(-1px);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+.card-top-accent{height:3.5px;width:100%;}
+.pinned-tag{display:flex;align-items:center;gap:5px;padding:5px 16px;background:var(--amber-pale);font-size:11px;color:var(--amber);font-weight:600;border-bottom:1px solid rgba(201,122,8,0.12);}
+.chead{display:flex;align-items:flex-start;gap:11px;padding:14px 16px 10px;}
+.pavi{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;border:2px solid var(--cream2);box-shadow:0 1px 4px rgba(0,0,0,0.1);}
+.cmeta{flex:1;}
+.pname{font-family:'Baloo 2',cursive;font-size:15px;font-weight:700;color:var(--text);line-height:1.2;}
+.psub{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text3);margin-top:2px;}
+.psep{opacity:0.35;}
+.cbadge{padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap;}
+.cmenu{width:30px;height:30px;border-radius:50%;border:none;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--text3);transition:background 0.18s;}
+.cmenu:hover{background:var(--cream2);}
+.mood-tag{margin:0 16px 8px;font-size:12.5px;color:var(--text3);font-style:italic;}
+.cbody{padding:0 16px 12px;font-size:15px;line-height:1.75;color:var(--text);font-family:'Hind',sans-serif;}
+.cimg{width:100%;max-height:280px;object-fit:cover;display:block;background:var(--cream2);}
+.rxrow{display:flex;align-items:center;gap:6px;padding:8px 16px;flex-wrap:wrap;}
+.rxbubble{display:flex;align-items:center;gap:3px;background:var(--cream2);border-radius:20px;padding:3px 9px;font-size:13px;cursor:pointer;border:1.5px solid var(--border);transition:all 0.18s;user-select:none;}
+.rxbubble:hover{border-color:var(--leaf);background:var(--pale);}
+.rxbubble.rxd{background:var(--pale);border-color:var(--leaf2);}
+.rxcnt{font-size:12px;font-weight:600;color:var(--text2);}
+.add-rx-btn{background:none;border:1.5px dashed var(--border2);border-radius:50%;width:28px;height:28px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--text3);transition:all 0.18s;}
+.add-rx-btn:hover{border-color:var(--leaf);color:var(--leaf);background:var(--pale);}
+.rx-picker{display:none;gap:3px;flex-wrap:wrap;padding:6px 8px;background:var(--ivory);border:1px solid var(--border2);border-radius:14px;box-shadow:var(--shadow-lg);position:absolute;z-index:50;bottom:34px;left:0;}
+.rx-picker.open{display:flex;}
+.rpick{font-size:20px;cursor:pointer;padding:3px;border-radius:7px;transition:transform 0.15s;}
+.rpick:hover{transform:scale(1.3);background:var(--cream2);}
+.actbar{display:flex;border-top:1px solid var(--border);}
+.abtn{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:10px 4px;border:none;background:none;font-family:'Hind',sans-serif;font-size:13px;font-weight:500;color:var(--text3);cursor:pointer;transition:all 0.18s;border-right:1px solid var(--border);}
+.abtn:last-child{border-right:none;}
+.abtn:hover{background:var(--pale);color:var(--forest2);}
+.abtn.liked{color:#e03535;}
+.abtn.liked:hover{background:#fef0f0;}
+.abtn span{font-size:15px;}
+.cmts-sec{border-top:1px solid var(--border);padding:12px 16px;display:none;}
+.cmts-sec.open{display:block;}
+.cmt-item{display:flex;gap:8px;margin-bottom:10px;animation:fadeUp 0.25s ease both;}
+.cavi{width:28px;height:28px;border-radius:50%;background:var(--cream2);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;border:1px solid var(--border);}
+.cbubble{background:var(--cream);border-radius:0 12px 12px 12px;padding:7px 11px;flex:1;border:1px solid var(--border);}
+.cn{font-size:12px;font-weight:600;color:var(--forest);margin-bottom:2px;}
+.ct{font-size:13px;color:var(--text);line-height:1.5;}
+.ctm{font-size:10px;color:var(--text3);margin-top:2px;}
+.cmt-inrow{display:flex;gap:8px;align-items:center;margin-top:8px;}
+.cave-me{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--leaf),var(--mint));display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;}
+.cinp{flex:1;border:1.5px solid var(--border2);border-radius:22px;padding:6px 13px;font-family:'Hind',sans-serif;font-size:13px;color:var(--text);background:var(--cream);outline:none;transition:all 0.2s;}
+.cinp:focus{border-color:var(--leaf);background:#fff;}
+.cinp::placeholder{color:var(--text3);}
+.csend{width:30px;height:30px;border-radius:50%;background:var(--forest2);color:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;transition:all 0.18s;}
+.csend:hover{background:var(--leaf);transform:scale(1.08);}
+.poll-card{margin:4px 16px 12px;background:var(--cream);border:1px solid var(--border2);border-radius:12px;padding:12px;}
+.poll-q{font-size:13px;font-weight:600;color:var(--text2);margin-bottom:10px;}
+.poll-opt{position:relative;margin-bottom:8px;border-radius:8px;overflow:hidden;cursor:pointer;border:1.5px solid var(--border2);background:var(--ivory);transition:border-color 0.2s;}
+.poll-opt:hover{border-color:var(--leaf);}
+.poll-opt.voted{border-color:var(--leaf2);}
+.pbar{position:absolute;left:0;top:0;bottom:0;background:var(--pale);transition:width 0.6s ease;pointer-events:none;z-index:0;}
+.poll-opt.voted .pbar{background:rgba(39,168,85,0.15);}
+.plabel{position:relative;display:flex;align-items:center;justify-content:space-between;padding:8px 12px;font-size:13px;color:var(--text);z-index:1;}
+.ppct{font-weight:600;color:var(--leaf);font-size:12px;}
+.empty{text-align:center;padding:52px 16px;color:var(--text3);}
+.empty .big-e{font-size:52px;margin-bottom:14px;opacity:0.6;}
+.empty h3{font-family:'Baloo 2',cursive;font-size:18px;color:var(--text2);margin-bottom:6px;}
+.empty p{font-size:14px;}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--forest);color:#fff;padding:11px 22px;border-radius:30px;font-family:'Hind',sans-serif;font-size:14px;font-weight:500;z-index:999;white-space:nowrap;box-shadow:0 6px 28px rgba(10,46,18,0.4);transition:transform 0.35s cubic-bezier(0.34,1.2,0.64,1);}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+/* NOTIF PANEL */
+.notif-pan{display:none;position:fixed;top:0;right:0;bottom:0;width:min(340px,100vw);background:var(--ivory);border-left:1px solid var(--border2);z-index:300;flex-direction:column;box-shadow:-6px 0 40px rgba(0,0,0,0.15);animation:slideR 0.25s ease;}
+@keyframes slideR{from{transform:translateX(100%);}to{transform:translateX(0);}}
+.notif-pan.open{display:flex;}
+.notif-hdr{display:flex;align-items:center;justify-content:space-between;padding:16px;border-bottom:1px solid var(--border);background:var(--forest);color:#fff;}
+.notif-title{font-family:'Baloo 2',cursive;font-size:16px;font-weight:700;}
+.notif-close{background:none;border:none;color:rgba(255,255,255,0.65);cursor:pointer;font-size:20px;}
+.notif-list{overflow-y:auto;flex:1;}
+.notif-item{display:flex;gap:10px;align-items:flex-start;padding:12px 16px;border-bottom:1px solid var(--border);font-size:13px;cursor:pointer;transition:background 0.15s;}
+.notif-item:hover{background:var(--cream);}
+.notif-item.unread{background:var(--pale);}
+.navi{font-size:22px;flex-shrink:0;}
+.nmsg{color:var(--text2);line-height:1.5;}
+.nmsg strong{color:var(--text);}
+.ntm{font-size:10px;color:var(--text3);margin-top:2px;}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.38);z-index:250;backdrop-filter:blur(2px);}
+.overlay.open{display:block;}
+#fileInp{display:none;}
+.scroll-top{position:fixed;bottom:24px;right:20px;width:40px;height:40px;border-radius:50%;background:var(--forest);color:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:17px;box-shadow:0 4px 16px rgba(10,46,18,0.45);opacity:0;transform:translateY(10px);transition:all 0.25s;z-index:80;}
+.scroll-top.vis{opacity:1;transform:translateY(0);}
+.fab{display:none;position:fixed;bottom:24px;right:20px;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--leaf),var(--forest2));color:#fff;border:none;cursor:pointer;font-size:22px;box-shadow:0 4px 20px rgba(10,46,18,0.5);z-index:75;align-items:center;justify-content:center;transition:transform 0.2s;}
+.fab:hover{transform:scale(1.08);}
+@media(max-width:780px){.fab{display:flex;}.scroll-top{display:none;}}
+@media(max-width:600px){.layout{padding:12px 10px;}.hero-banner{padding:14px 14px 0;}.topbar{padding:0 14px;}.logo-text h1{font-size:16px;}.hero-text h2{font-size:18px;}}
+</style>
+</head>
+<body>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+<!-- NOTIFICATION PANEL -->
+<div class="notif-pan" id="notifPan">
+  <div class="notif-hdr">
+    <span class="notif-title">🔔 सूचनाएं</span>
+    <button class="notif-close" onclick="closeNotif()">✕</button>
+  </div>
+  <div class="notif-list" id="notifList"></div>
+</div>
+
+<!-- ADD BUSINESS MODAL -->
+<div class="modal-overlay" id="bizModal">
+  <div class="modal-box">
+    <div class="modal-hdr">
+      <span class="modal-title">🏪 अपना व्यवसाय जोड़ें</span>
+      <button class="modal-close" onclick="closeBizModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="mfield">
+        <label>व्यवसाय का नाम *</label>
+        <input class="minp" id="biz_name" placeholder="जैसे: राम किराना स्टोर">
+      </div>
+      <div class="mfield">
+        <label>श्रेणी *</label>
+        <select class="msel" id="biz_cat">
+          <option value="">— श्रेणी चुनें —</option>
+          <option value="किराना">🛒 किराना / राशन</option>
+          <option value="कपड़े">👗 कपड़े / कपड़ा</option>
+          <option value="दवाई">💊 दवाई / मेडिकल</option>
+          <option value="खेती">🌾 खेती / बीज / खाद</option>
+          <option value="मोबाइल">📱 मोबाइल / रिपेयर</option>
+          <option value="भोजन">🍽️ होटल / खाना</option>
+          <option value="शिक्षा">📚 ट्यूशन / शिक्षा</option>
+          <option value="मैकेनिक">🔧 मैकेनिक / गैराज</option>
+          <option value="ब्यूटी">💇 सैलून / ब्यूटी</option>
+          <option value="अन्य">📦 अन्य</option>
+        </select>
+      </div>
+      <div class="mfield">
+        <label>मालिक का नाम *</label>
+        <input class="minp" id="biz_owner" placeholder="आपका नाम">
+      </div>
+      <div class="mfield">
+        <label>फ़ोन नंबर</label>
+        <input class="minp" id="biz_phone" type="tel" placeholder="9876543210">
+      </div>
+      <div class="mfield">
+        <label>पता / विवरण</label>
+        <input class="minp" id="biz_desc" placeholder="जैसे: मुख्य बाज़ार के पास, शेरपुर">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="mcancel" onclick="closeBizModal()">रद्द करें</button>
+      <button class="msubmit" onclick="addBusiness()">✅ जोड़ें</button>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-backdrop"></div>
+  <div class="hero-glow1"></div>
+  <div class="hero-glow2"></div>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="logo-wrap">
+      <!-- Lion SVG Logo -->
+      <svg class="logo-svg" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Mane -->
+        <circle cx="16" cy="16" r="12" fill="rgba(255,220,80,0.35)"/>
+        <ellipse cx="16" cy="17" rx="7" ry="8" fill="#f5c842"/>
+        <!-- Ears -->
+        <ellipse cx="10" cy="9" rx="3" ry="3.5" fill="#f5c842"/>
+        <ellipse cx="22" cy="9" rx="3" ry="3.5" fill="#f5c842"/>
+        <ellipse cx="10" cy="9" rx="1.5" ry="2" fill="#e8a020"/>
+        <ellipse cx="22" cy="9" rx="1.5" ry="2" fill="#e8a020"/>
+        <!-- Face -->
+        <ellipse cx="16" cy="17" rx="5.5" ry="6" fill="#f5c842"/>
+        <!-- Eyes -->
+        <circle cx="13.5" cy="15" r="1.5" fill="#1a1200"/>
+        <circle cx="18.5" cy="15" r="1.5" fill="#1a1200"/>
+        <circle cx="14" cy="14.5" r="0.5" fill="white"/>
+        <circle cx="19" cy="14.5" r="0.5" fill="white"/>
+        <!-- Nose -->
+        <ellipse cx="16" cy="18" rx="1.5" ry="1" fill="#c05010"/>
+        <!-- Mouth -->
+        <path d="M14.5 19.5 Q16 21 17.5 19.5" stroke="#c05010" stroke-width="0.8" fill="none" stroke-linecap="round"/>
+        <!-- Whiskers -->
+        <line x1="10" y1="18" x2="14" y2="18.5" stroke="#a08030" stroke-width="0.6"/>
+        <line x1="10" y1="19.5" x2="14" y2="19" stroke="#a08030" stroke-width="0.6"/>
+        <line x1="22" y1="18" x2="18" y2="18.5" stroke="#a08030" stroke-width="0.6"/>
+        <line x1="22" y1="19.5" x2="18" y2="19" stroke="#a08030" stroke-width="0.6"/>
+        <!-- Crown/mane spikes -->
+        <path d="M9 11 L7 7 L11 10 Z" fill="#e8a020"/>
+        <path d="M23 11 L25 7 L21 10 Z" fill="#e8a020"/>
+        <path d="M16 8 L15 4 L17 8 Z" fill="#e8a020"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <h1>शेरपुर गाँव</h1>
+      <p>डिजिटल चौपाल • करौली, राजस्थान</p>
+    </div>
+    <div class="topbar-actions">
+      <button class="tb-btn" onclick="openNotif()" title="सूचनाएं">
+        🔔<span class="tb-badge" id="notifBadge">3</span>
+      </button>
+      <button class="tb-btn" onclick="focusSearch()" title="खोजें">🔍</button>
+    </div>
+  </div>
+
+  <!-- HERO BANNER -->
+  <div class="hero-banner">
+    <div class="village-badge">
+      <span class="vb-emoji">🌾</span>
+      <div style="font-size:9px;color:rgba(255,255,255,0.4);letter-spacing:0.8px;text-transform:uppercase;margin-top:3px;">शेरपुर</div>
+    </div>
+    <div class="hero-text">
+      <h2>आपका गाँव, आपकी आवाज़</h2>
+      <p>हिंदाउन तहसील • करौली जिला • राजस्थान • PIN 322236</p>
+    </div>
+  </div>
+
+  <!-- STATS STRIP -->
+  <div class="stats-strip">
+    <div class="sstat active" onclick="filterTab('all',this)"><span class="sn" id="totalCount">3</span><span class="sl">📰 सभी</span></div>
+    <div class="sstat" onclick="filterTab('खबर',this)"><span class="sn" id="khabarCount">1</span><span class="sl">📰 खबर</span></div>
+    <div class="sstat" onclick="filterTab('त्योहार',this)"><span class="sn" id="tyoharCount">1</span><span class="sl">🎉 त्योहार</span></div>
+    <div class="sstat" onclick="filterTab('खेती',this)"><span class="sn" id="khetiCount">1</span><span class="sl">🌾 खेती</span></div>
+    <div class="sstat" onclick="filterTab('मदद',this)"><span class="sn" id="madadCount">0</span><span class="sl">🤝 मदद</span></div>
+    <div class="sstat" onclick="filterTab('यादें',this)"><span class="sn" id="yaadCount">0</span><span class="sl">📸 यादें</span></div>
+  </div>
+</div>
+
+<!-- NAV TABS -->
+<div class="navwrap">
+  <div class="navtabs">
+    <div class="ntab active">🏠 मुख्य पृष्ठ</div>
+    <div class="ntab">📣 घोषणाएं <span class="nc">2</span></div>
+    <div class="ntab">👥 सदस्य</div>
+    <div class="ntab">🗓️ कैलेंडर</div>
+    <div class="ntab">📸 गैलरी</div>
+  </div>
+</div>
+
+<!-- LAYOUT -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <!-- WEATHER -->
+    <div class="weather-card">
+      <div class="wth-top">
+        <div><div class="wth-temp" id="wTemp">33°C</div><div class="wth-desc" id="wDesc">धूप के साथ गर्म</div></div>
+        <div class="wth-emoji" id="wIcon">☀️</div>
+      </div>
+      <div class="wth-loc">📍 शेरपुर, करौली, राजस्थान</div>
+    </div>
+
+    <!-- HINDI CALENDAR -->
+    <div class="cal-card">
+      <div class="cal-header">
+        <button class="cal-nav" onclick="calPrev()">‹</button>
+        <div style="text-align:center">
+          <div class="cal-month-name" id="calMonthName">ज्येष्ठ — जून 2025</div>
+          <div class="cal-samvat" id="calSamvat">विक्रम संवत् 2082</div>
+        </div>
+        <button class="cal-nav" onclick="calNext()">›</button>
+      </div>
+      <div class="cal-tithi" id="calTithi">🌙 आज: तृतीया, शुक्ल पक्ष</div>
+      <div class="cal-grid">
+        <div class="cal-weekdays">
+          <div class="cal-wd">रवि</div><div class="cal-wd">सोम</div><div class="cal-wd">मंगल</div>
+          <div class="cal-wd">बुध</div><div class="cal-wd">गुरु</div><div class="cal-wd">शुक्र</div><div class="cal-wd">शनि</div>
+        </div>
+        <div class="cal-days" id="calDays"></div>
+      </div>
+    </div>
+
+    <!-- VILLAGE INFO -->
+    <div class="scard">
+      <div class="scard-title">गाँव की जानकारी</div>
+      <div class="vinfo-row"><div class="vi-icon">🏠</div><div><div class="vi-val">798 परिवार</div><div class="vi-label">कुल घर</div></div></div>
+      <div class="vinfo-row"><div class="vi-icon">👥</div><div><div class="vi-val">4,817 लोग</div><div class="vi-label">जनसंख्या</div></div></div>
+      <div class="vinfo-row"><div class="vi-icon">📍</div><div><div class="vi-val">12 किमी</div><div class="vi-label">हिंदाउन से</div></div></div>
+      <div class="vinfo-row"><div class="vi-icon">📚</div><div><div class="vi-val">71.61%</div><div class="vi-label">साक्षरता</div></div></div>
+      <div class="vinfo-row"><div class="vi-icon">📮</div><div><div class="vi-val">322236</div><div class="vi-label">PIN कोड</div></div></div>
+    </div>
+
+    <!-- ONLINE NOW -->
+    <div class="scard">
+      <div class="scard-title">अभी ऑनलाइन</div>
+      <div class="active-wrap" id="activeUsers"></div>
+    </div>
+
+    <!-- FESTIVALS -->
+    <div class="scard">
+      <div class="scard-title">आने वाले त्योहार</div>
+      <div class="fest-item"><div class="fest-date">जून<br>4</div><div><div class="fest-name">ईद उल-अज़हा</div><div class="fest-sub">बकरीद</div></div></div>
+      <div class="fest-item"><div class="fest-date">जुलाई<br>10</div><div><div class="fest-name">गुरु पूर्णिमा</div><div class="fest-sub">आषाढ़ पूर्णिमा</div></div></div>
+      <div class="fest-item"><div class="fest-date">अग॰<br>9</div><div><div class="fest-name">रक्षाबंधन</div><div class="fest-sub">भाई-बहन का पर्व</div></div></div>
+      <div class="fest-item"><div class="fest-date">अग॰<br>16</div><div><div class="fest-name">जन्माष्टमी</div><div class="fest-sub">कृष्ण जन्म उत्सव</div></div></div>
+    </div>
+
+    <!-- BUSINESS DIRECTORY -->
+    <div class="biz-section">
+      <div class="biz-header">
+        <div>
+          <div class="biz-title">🏪 व्यापार मंडल</div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.5);margin-top:2px;">शेरपुर के व्यवसाय</div>
+        </div>
+        <button class="biz-add-btn" onclick="openBizModal()">+ जोड़ें</button>
+      </div>
+      <div class="biz-list" id="bizList"></div>
+    </div>
+
+  </aside>
+
+  <!-- FEED -->
+  <div class="feed">
+
+    <!-- SEARCH -->
+    <div class="search-bar">
+      <span class="search-icon">🔍</span>
+      <input class="search-inp" id="searchInp" type="text" placeholder="पोस्ट, नाम, या विषय खोजें..." oninput="searchPosts()">
+      <span class="search-clear" onclick="clearSearch()" id="searchClear" style="display:none">✕ साफ</span>
+    </div>
+
+    <!-- TRENDING -->
+    <div class="trending">
+      <span class="trend-label">🔥 ट्रेंडिंग</span>
+      <span class="ttag" onclick="searchTag('सड़क')">#सड़क</span>
+      <span class="ttag" onclick="searchTag('होली')">#होली</span>
+      <span class="ttag" onclick="searchTag('सरसों')">#सरसों</span>
+      <span class="ttag" onclick="searchTag('पानी')">#पानी</span>
+      <span class="ttag" onclick="searchTag('स्कूल')">#स्कूल</span>
+      <span class="ttag" onclick="searchTag('मेला')">#मेला</span>
+    </div>
+
+    <!-- BUSINESS BANNER (feed top) -->
+    <div style="background:linear-gradient(135deg,#3a1f06,#5e3010);border-radius:var(--radius);padding:14px 18px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow);">
+      <div style="font-size:32px;">🏪</div>
+      <div style="flex:1;">
+        <div style="font-family:'Baloo 2',cursive;font-size:15px;font-weight:700;color:#fff;line-height:1.2;">गाँव का व्यापार मंडल</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.55);margin-top:3px;">अपनी दुकान या सेवा मुफ़्त में यहाँ दर्ज करें</div>
+      </div>
+      <button onclick="openBizModal()" style="background:var(--amber2);color:#fff;border:none;border-radius:22px;padding:8px 16px;font-family:'Baloo 2',cursive;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;transition:all 0.18s;" onmouseover="this.style.background='var(--amber)'" onmouseout="this.style.background='var(--amber2)'">+ जोड़ें</button>
+    </div>
+
+    <!-- COMPOSER -->
+    <div class="composer" id="composer">
+      <div class="comp-top">
+        <div class="me-avi">😊</div>
+        <div class="comp-right">
+          <div class="name-row">
+            <input class="name-inp" id="posterName" type="text" placeholder="आपका नाम...">
+            <select class="mood-sel" id="moodSel">
+              <option value="">😊 मूड</option>
+              <option value="खुश">😄 खुश हूँ</option>
+              <option value="चिंतित">😟 चिंता है</option>
+              <option value="उत्साहित">🎉 उत्साहित</option>
+              <option value="आभारी">🙏 आभारी</option>
+              <option value="गर्वित">💪 गर्वित</option>
+            </select>
+          </div>
+          <textarea class="post-ta" id="postText" maxlength="500" placeholder="गाँव की बात, खबर, या सवाल यहाँ लिखें... 🙏" oninput="onTextInput()"></textarea>
+        </div>
+      </div>
+      <div class="poll-build" id="pollBuilder">
+        <div class="pbuild-label">📊 मतदान विकल्प</div>
+        <input class="name-inp" id="pollOpt1" placeholder="विकल्प 1" style="width:100%;margin-bottom:6px;">
+        <input class="name-inp" id="pollOpt2" placeholder="विकल्प 2" style="width:100%;margin-bottom:6px;">
+        <input class="name-inp" id="pollOpt3" placeholder="विकल्प 3 (वैकल्पिक)" style="width:100%;">
+      </div>
+      <div class="cat-strip">
+        <div class="cchip sel" data-cat="खबर" onclick="selCat(this)">📰 खबर</div>
+        <div class="cchip" data-cat="त्योहार" onclick="selCat(this)">🎉 त्योहार</div>
+        <div class="cchip" data-cat="खेती" onclick="selCat(this)">🌾 खेती</div>
+        <div class="cchip" data-cat="मदद" onclick="selCat(this)">🤝 मदद</div>
+        <div class="cchip" data-cat="यादें" onclick="selCat(this)">📸 यादें</div>
+        <div class="cchip" data-cat="शिक्षा" onclick="selCat(this)">📚 शिक्षा</div>
+        <div class="cchip" data-cat="स्वास्थ्य" onclick="selCat(this)">🏥 स्वास्थ्य</div>
+      </div>
+      <div id="mediaPreview"></div>
+      <div class="comp-bottom">
+        <div class="media-btns">
+          <button class="mbtn" title="फोटो" onclick="document.getElementById('fileInp').click()">📷</button>
+          <input type="file" id="fileInp" accept="image/*" onchange="handleImg(event)">
+          <button class="mbtn" title="मतदान" onclick="togglePoll()">📊</button>
+          <button class="mbtn" title="इमोजी" onclick="insertEmoji()">😊</button>
+        </div>
+        <div class="char-wrap">
+          <div class="ring-wrap">
+            <svg viewBox="0 0 28 28" width="28" height="28">
+              <circle cx="14" cy="14" r="11" fill="none" stroke="var(--cream2)" stroke-width="2.5"/>
+              <circle cx="14" cy="14" r="11" fill="none" stroke="var(--leaf2)" stroke-width="2.5" stroke-dasharray="69.1" stroke-dashoffset="69.1" id="charCircle" stroke-linecap="round"/>
+            </svg>
+            <div class="ring-pct" id="charPct"></div>
+          </div>
+          <span class="char-left" id="charLeft">500</span>
+        </div>
+        <button class="submit-btn" onclick="submitPost()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          पोस्ट करें
+        </button>
+      </div>
+    </div>
+
+    <!-- FEED CONTROLS -->
+    <div class="feed-ctrl">
+      <span class="fcnt" id="feedLabel">3 पोस्ट</span>
+      <div class="sort-btns">
+        <button class="sbtn active" onclick="setSortMode('new',this)">🆕 नई</button>
+        <button class="sbtn" onclick="setSortMode('top',this)">🔥 लोकप्रिय</button>
+      </div>
+    </div>
+
+    <!-- POSTS -->
+    <div id="postsContainer"></div>
+
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<button class="scroll-top" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<button class="fab" onclick="document.getElementById('postText').focus();document.getElementById('composer').scrollIntoView({behavior:'smooth'})">✍️</button>
+
+<script>
+// ── CATEGORIES ──
+const catMeta={
+  'खबर':     {emoji:'📰',bg:'#e5f0fb',color:'#0f5a9c',accent:'#1060a0'},
+  'त्योहार': {emoji:'🎉',bg:'#fef0de',color:'#9c4a08',accent:'#c05a0a'},
+  'खेती':    {emoji:'🌾',bg:'#e6f5ec',color:'#0f6030',accent:'#1e8040'},
+  'मदद':     {emoji:'🤝',bg:'#fde6ef',color:'#9c1050',accent:'#be1560'},
+  'यादें':   {emoji:'📸',bg:'#f0e6fd',color:'#5a10a0',accent:'#6a15b8'},
+  'शिक्षा':  {emoji:'📚',bg:'#e6edfd',color:'#1538a0',accent:'#1840b8'},
+  'स्वास्थ्य':{emoji:'🏥',bg:'#e6fdf0',color:'#0e6030',accent:'#148040'},
+};
+const catBizIcons={'किराना':'🛒','कपड़े':'👗','दवाई':'💊','खेती':'🌾','मोबाइल':'📱','भोजन':'🍽️','शिक्षा':'📚','मैकेनिक':'🔧','ब्यूटी':'💇','अन्य':'📦'};
+const avatarEmojis=['👴','👵','👨','👩','🧑','👦','👧','🧓','👨‍🌾','👩‍🌾','🧑‍🤝‍🧑','👨‍👩‍👦'];
+const avatarBgs=['#d0ecd9','#fdf2d4','#fddce9','#e0ecfd','#eedcfd','#fddcdc','#dafde8'];
+const activeNames=['रामलाल जी','सुनीता बाई','मोहन भाई','गीता देवी','किशन लाल','प्रिया जी','बाबूलाल'];
+const EMOJI_SET=['❤️','😂','😮','😢','👍','🙏','🎉','💪'];
+
+let posts=[
+  {id:1,name:'रामलाल जी',cat:'खबर',text:'गाँव में नई सड़क बनने का काम शुरू हो गया है! सरपंच जी ने बताया अगले महीने तक पक्की सड़क तैयार हो जाएगी। #सड़क #विकास',mood:'उत्साहित',time:Date.now()-7200000,likes:14,reactions:{},comments:[{n:'मोहन भाई',t:'बहुत अच्छी खबर है! 🙏',time:Date.now()-3600000}],imgData:null,liked:false,pinned:true,hasPoll:false,votes:{}},
+  {id:2,name:'सुनीता देवी',cat:'त्योहार',text:'इस बार होली पर सभी को गाँव के चौक पर आमंत्रण है! रंग, गुझिया और ढोल की धुन के साथ मनाएंगे होली। सब साथ आइए। #होली 🎉🌈',mood:'खुश',time:Date.now()-18000000,likes:31,reactions:{'❤️':8,'😂':3},comments:[{n:'गीता देवी',t:'जरूर आएंगे दीदी! 🌸',time:Date.now()-7200000},{n:'बाबूलाल',t:'इस बार होली बहुत धमाकेदार होगी!',time:Date.now()-3600000}],imgData:null,liked:false,pinned:false,hasPoll:false,votes:{}},
+  {id:3,name:'किशन पटेल',cat:'खेती',text:'इस साल सरसों की फसल बहुत अच्छी हुई है। जिस भाई को बीज चाहिए अगले सीजन के लिए, वो मुझसे मिलें। #सरसों #खेती 🌾',mood:'गर्वित',time:Date.now()-86400000,likes:9,reactions:{'👍':5},comments:[],imgData:null,liked:false,pinned:false,hasPoll:true,pollQ:'इस बार आपकी फसल कैसी रही?',pollOpts:['बहुत अच्छी 🎉','ठीक-ठाक 👍','नुकसान हुआ 😟'],pollVotes:[12,8,2],votes:{}},
+];
+
+let businesses=[
+  {id:1,name:'राम किराना स्टोर',cat:'किराना',owner:'रामलाल शर्मा',phone:'9876501234',desc:'मुख्य बाज़ार, शेरपुर'},
+  {id:2,name:'शर्मा मेडिकल',cat:'दवाई',owner:'डॉ. सुरेश शर्मा',phone:'9876502345',desc:'बस स्टैंड के पास'},
+  {id:3,name:'किसान बीज भंडार',cat:'खेती',owner:'मोहन पटेल',phone:'9876503456',desc:'खेती सामान और बीज'},
+  {id:4,name:'राजू मोबाइल रिपेयर',cat:'मोबाइल',owner:'राजू कुमार',phone:'9876504567',desc:'मोबाइल रिचार्ज और रिपेयर'},
+];
+
+let selectedCat='खबर',currentImg=null,currentFilter='all',sortMode='new',pollEnabled=false;
+let calYear=2025,calMonth=4; // 0-indexed month (4=May)
+let notifications=[
+  {avi:'❤️',msg:'<strong>सुनीता देवी</strong> ने आपकी पोस्ट पर दिल दिया',time:'2 मिनट पहले',unread:true},
+  {avi:'💬',msg:'<strong>मोहन भाई</strong> ने टिप्पणी की: "बहुत अच्छा!"',time:'15 मिनट पहले',unread:true},
+  {avi:'📰',msg:'नई पोस्ट: <strong>गाँव में बिजली समस्या</strong>',time:'1 घंटे पहले',unread:true},
+];
+
+// ── HINDI CALENDAR DATA ──
+const hindiMonths=['चैत्र','वैशाख','ज्येष्ठ','आषाढ़','श्रावण','भाद्रपद','आश्विन','कार्तिक','मार्गशीर्ष','पौष','माघ','फाल्गुन'];
+const engMonths=['जनवरी','फरवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'];
+const hindiNums=['','१','२','३','४','५','६','७','८','९','१०','११','१२','१३','१४','१५','१६','१७','१८','१९','२०','२१','२२','२३','२४','२५','२६','२७','२८','२९','३०','३१'];
+const tithis=['प्रतिपदा','द्वितीया','तृतीया','चतुर्थी','पंचमी','षष्ठी','सप्तमी','अष्टमी','नवमी','दशमी','एकादशी','द्वादशी','त्रयोदशी','चतुर्दशी','पूर्णिमा/अमावस्या'];
+// Festival dates: month(0-idx) → [day, name]
+const festivalDates={
+  4:[
+    [25,'शेरपुर — डिजिटल चौपाल'],
+  ],
+  5:[
+    [4,'ईद उल-अज़हा'],
+    [10,'गंगा दशहरा'],
+  ],
+  6:[
+    [10,'गुरु पूर्णिमा'],
+  ],
+  7:[
+    [9,'रक्षाबंधन'],
+    [16,'जन्माष्टमी'],
+  ],
+  9:[
+    [2,'दशहरा'],
+    [20,'दीपावली'],
+  ]
+};
+
+function getHindiMonth(m){
+  // approximate mapping
+  const map=[11,0,1,2,3,4,5,6,7,8,9,10];
+  return hindiMonths[map[m]||m];
+}
+
+function renderCalendar(){
+  const today=new Date();
+  const firstDay=new Date(calYear,calMonth,1).getDay();
+  const daysInMonth=new Date(calYear,calMonth+1,0).getDate();
+  const prevDays=new Date(calYear,calMonth,0).getDate();
+
+  const hMonth=getHindiMonth(calMonth);
+  const samvatYear=calYear+56;
+  document.getElementById('calMonthName').textContent=`${hMonth} — ${engMonths[calMonth]} ${calYear}`;
+  document.getElementById('calSamvat').textContent=`विक्रम संवत् ${samvatYear}`;
+
+  // Tithi approximation
+  const tithi=tithis[Math.floor((today.getDate()%15))];
+  const paksha=today.getDate()<=15?'शुक्ल पक्ष':'कृष्ण पक्ष';
+  if(calYear===today.getFullYear()&&calMonth===today.getMonth())
+    document.getElementById('calTithi').innerHTML=`🌙 आज: ${tithi}, ${paksha}`;
+  else
+    document.getElementById('calTithi').innerHTML=`📅 ${hMonth} माह`;
+
+  const events=(festivalDates[calMonth]||[]).map(e=>e[0]);
+  let html='';
+  // Previous month days
+  for(let i=0;i<firstDay;i++){
+    const d=prevDays-firstDay+i+1;
+    html+=`<div class="cal-day other-month"><div class="cd-eng">${d}</div><div class="cd-hin">${hindiNums[d]||''}</div></div>`;
+  }
+  for(let d=1;d<=daysInMonth;d++){
+    const date=new Date(calYear,calMonth,d);
+    const isSun=date.getDay()===0;
+    const isToday=calYear===today.getFullYear()&&calMonth===today.getMonth()&&d===today.getDate();
+    const hasEv=events.includes(d);
+    let cls='cal-day'+(isSun?' sunday':'')+(isToday?' today':'')+(hasEv&&!isToday?' has-event':'');
+    const evName=hasEv?(festivalDates[calMonth]||[]).find(e=>e[0]===d)?.[1]:'';
+    html+=`<div class="${cls}" title="${evName||''}">
+      <div class="cd-eng">${d}</div>
+      <div class="cd-hin">${hindiNums[d]||''}</div>
+      ${hasEv?'<div class="cal-dot"></div>':''}
+    </div>`;
+  }
+  // Fill remaining
+  const total=firstDay+daysInMonth;
+  const remaining=(7-total%7)%7;
+  for(let d=1;d<=remaining;d++)
+    html+=`<div class="cal-day other-month"><div class="cd-eng">${d}</div><div class="cd-hin">${hindiNums[d]||''}</div></div>`;
+
+  document.getElementById('calDays').innerHTML=html;
+}
+function calPrev(){
+  calMonth--;if(calMonth<0){calMonth=11;calYear--;}
+  renderCalendar();
+}
+function calNext(){
+  calMonth++;if(calMonth>11){calMonth=0;calYear++;}
+  renderCalendar();
+}
+
+// ── BUSINESS ──
+function renderBusiness(){
+  document.getElementById('bizList').innerHTML=businesses.map(b=>
+    `<div class="biz-item">
+      <div class="biz-icon">${catBizIcons[b.cat]||'📦'}</div>
+      <div style="flex:1;min-width:0;">
+        <div class="biz-name">${escH(b.name)}</div>
+        <div class="biz-cat">${b.cat}</div>
+        <div class="biz-owner">👤 ${escH(b.owner)}</div>
+        ${b.phone?`<div class="biz-phone">📞 ${escH(b.phone)}</div>`:''}
+        ${b.desc?`<div style="font-size:10.5px;color:var(--text3);margin-top:1px;">📍 ${escH(b.desc)}</div>`:''}
+      </div>
+    </div>`
+  ).join('')||'<div style="padding:16px;text-align:center;font-size:13px;color:var(--text3);">कोई व्यवसाय नहीं मिला</div>';
+}
+function openBizModal(){
+  document.getElementById('bizModal').classList.add('open');
+  document.getElementById('overlay').classList.add('open');
+}
+function closeBizModal(){
+  document.getElementById('bizModal').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+}
+function addBusiness(){
+  const name=document.getElementById('biz_name').value.trim();
+  const cat=document.getElementById('biz_cat').value;
+  const owner=document.getElementById('biz_owner').value.trim();
+  const phone=document.getElementById('biz_phone').value.trim();
+  const desc=document.getElementById('biz_desc').value.trim();
+  if(!name||!cat||!owner){showToast('⚠️ कृपया सभी ज़रूरी जानकारी भरें');return;}
+  businesses.unshift({id:Date.now(),name,cat,owner,phone,desc});
+  renderBusiness();
+  closeBizModal();
+  ['biz_name','biz_cat','biz_owner','biz_phone','biz_desc'].forEach(id=>document.getElementById(id).value='');
+  showToast('🏪 आपका व्यवसाय जोड़ दिया गया!');
+  notifications.unshift({avi:'🏪',msg:`<strong>${escH(name)}</strong> व्यापार मंडल में जुड़ा`,time:'अभी',unread:true});
+  renderNotifs();updateBadge();
+}
+
+// ── INIT ──
+window.onload=()=>{
+  const now=new Date();
+  calYear=now.getFullYear(); calMonth=now.getMonth();
+  renderPosts();renderActiveUsers();renderNotifs();updateStats();setWeather();renderCalendar();renderBusiness();
+};
+window.onscroll=()=>{document.getElementById('scrollTopBtn').classList.toggle('vis',scrollY>300);};
+
+function focusSearch(){document.getElementById('searchInp').focus();document.getElementById('searchInp').scrollIntoView({behavior:'smooth'});}
+function setWeather(){
+  const w=[{t:'33°C',d:'धूप के साथ गर्म',i:'☀️'},{t:'28°C',d:'बादल छाए',i:'⛅'},{t:'31°C',d:'उमस भरी गर्मी',i:'🌤️'}];
+  const r=w[Math.floor(Math.random()*w.length)];
+  document.getElementById('wTemp').textContent=r.t;document.getElementById('wDesc').textContent=r.d;document.getElementById('wIcon').textContent=r.i;
+}
+
+// ── COMPOSER ──
+function selCat(el){document.querySelectorAll('.cchip').forEach(c=>c.classList.remove('sel'));el.classList.add('sel');selectedCat=el.dataset.cat;}
+function onTextInput(){
+  const len=document.getElementById('postText').value.length;
+  const max=500,pct=len/max;
+  const c=document.getElementById('charCircle'),r=11,circ=2*Math.PI*r;
+  c.style.strokeDashoffset=circ-(pct*circ);c.style.stroke=pct>0.9?'#e03535':'var(--leaf2)';
+  document.getElementById('charLeft').textContent=max-len;
+  document.getElementById('charPct').textContent=pct>0.7?Math.round(pct*100)+'%':'';
+}
+function handleImg(e){
+  const file=e.target.files[0];if(!file)return;
+  const r=new FileReader();
+  r.onload=ev=>{currentImg=ev.target.result;document.getElementById('mediaPreview').innerHTML=`<div class="media-prev"><img src="${currentImg}"><button class="rm-media" onclick="removeImg()">✕</button></div>`;};
+  r.readAsDataURL(file);
+}
+function removeImg(){currentImg=null;document.getElementById('mediaPreview').innerHTML='';document.getElementById('fileInp').value='';}
+function insertEmoji(){const ems=['🙏','😊','🌾','🎉','❤️','👍','🏡','🌸','💪','🙌','😄','🤗'];document.getElementById('postText').value+=ems[Math.floor(Math.random()*ems.length)];onTextInput();}
+function togglePoll(){pollEnabled=!pollEnabled;document.getElementById('pollBuilder').style.display=pollEnabled?'block':'none';showToast(pollEnabled?'📊 मतदान जोड़ें':'📊 मतदान हटाया');}
+function submitPost(){
+  const name=document.getElementById('posterName').value.trim();
+  const text=document.getElementById('postText').value.trim();
+  const mood=document.getElementById('moodSel').value;
+  if(!name){showToast('⚠️ कृपया अपना नाम लिखें');return;}
+  if(!text){showToast('⚠️ कुछ लिखें, फिर पोस्ट करें');return;}
+  let pollOpts=[],pollVotes=[];
+  if(pollEnabled){const o1=document.getElementById('pollOpt1').value.trim(),o2=document.getElementById('pollOpt2').value.trim(),o3=document.getElementById('pollOpt3').value.trim();if(o1&&o2){pollOpts=[o1,o2,...(o3?[o3]:[])];pollVotes=pollOpts.map(()=>0);}}
+  posts.unshift({id:Date.now(),name,cat:selectedCat,text,mood,time:Date.now(),likes:0,reactions:{},comments:[],imgData:currentImg,liked:false,pinned:false,hasPoll:pollOpts.length>0,pollQ:text.split('\n')[0],pollOpts,pollVotes,votes:{}});
+  ['postText','posterName'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('moodSel').value='';
+  ['pollOpt1','pollOpt2','pollOpt3'].forEach(id=>document.getElementById(id).value='');
+  currentImg=null;document.getElementById('mediaPreview').innerHTML='';document.getElementById('fileInp').value='';
+  pollEnabled=false;document.getElementById('pollBuilder').style.display='none';onTextInput();
+  notifications.unshift({avi:'✅',msg:`<strong>${escH(name)}</strong> ने नई पोस्ट की`,time:'अभी',unread:true});
+  renderNotifs();updateBadge();renderPosts();updateStats();
+  showToast('✅ आपकी पोस्ट शेरपुर वालों तक पहुँच गई!');
+  window.scrollTo({top:document.getElementById('composer').offsetTop-20,behavior:'smooth'});
+}
+
+// ── REACTIONS / LIKE / COMMENTS / POLL ──
+function toggleReaction(id,emoji){const p=posts.find(x=>x.id===id);if(!p)return;if(!p.reactions)p.reactions={};if(!p.reactions[emoji])p.reactions[emoji]=0;if(p.votes&&p.votes['rx_'+emoji]){p.reactions[emoji]=Math.max(0,p.reactions[emoji]-1);delete p.votes['rx_'+emoji];}else{p.reactions[emoji]++;if(!p.votes)p.votes={};p.votes['rx_'+emoji]=true;}if(p.reactions[emoji]===0)delete p.reactions[emoji];renderPosts();}
+function toggleLike(id){const p=posts.find(x=>x.id===id);if(!p)return;p.liked=!p.liked;p.likes+=p.liked?1:-1;renderPosts();}
+function toggleComments(id){const el=document.getElementById('cmts-'+id);if(!el)return;el.classList.toggle('open');}
+function addComment(id){const inp=document.getElementById('cinp-'+id);const val=inp.value.trim();if(!val)return;const commenter=document.getElementById('posterName').value.trim()||'एक ग्रामीण';const p=posts.find(x=>x.id===id);p.comments.push({n:commenter,t:val,time:Date.now()});inp.value='';renderPosts();document.getElementById('cmts-'+id).classList.add('open');notifications.unshift({avi:'💬',msg:`<strong>${escH(commenter)}</strong> ने टिप्पणी की`,time:'अभी',unread:true});renderNotifs();updateBadge();}
+function votePoll(postId,optIdx){const p=posts.find(x=>x.id===postId);if(!p||p.votes['poll']!==undefined)return;p.pollVotes[optIdx]++;p.votes['poll']=optIdx;renderPosts();showToast('✅ आपका वोट दर्ज हो गया!');}
+
+// ── FILTER / SORT / SEARCH ──
+function filterTab(cat,el){currentFilter=cat;document.querySelectorAll('.sstat').forEach(s=>s.classList.remove('active'));el.classList.add('active');renderPosts();}
+function setSortMode(mode,el){sortMode=mode;document.querySelectorAll('.sbtn').forEach(b=>b.classList.remove('active'));el.classList.add('active');renderPosts();}
+function searchPosts(){renderPosts();const q=document.getElementById('searchInp').value.trim();document.getElementById('searchClear').style.display=q?'inline':'none';}
+function clearSearch(){document.getElementById('searchInp').value='';document.getElementById('searchClear').style.display='none';renderPosts();}
+function searchTag(tag){document.getElementById('searchInp').value=tag;document.getElementById('searchClear').style.display='inline';searchPosts();}
+function sharePost(id){const p=posts.find(x=>x.id===id);const txt=`📍 शेरपुर गाँव\n\n${p.name} लिखते हैं:\n"${p.text}"\n\n#शेरपुर`;if(navigator.share)navigator.share({title:'शेरपुर गाँव',text:txt});else{navigator.clipboard.writeText(txt);showToast('📋 पोस्ट copy हो गई!');}}
+
+// ── STATS / NOTIFS ──
+function updateStats(){
+  document.getElementById('totalCount').textContent=posts.length;
+  [['खबर','khabarCount'],['त्योहार','tyoharCount'],['खेती','khetiCount'],['मदद','madadCount'],['यादें','yaadCount']].forEach(([cat,id])=>document.getElementById(id).textContent=posts.filter(p=>p.cat===cat).length);
+}
+function renderNotifs(){document.getElementById('notifList').innerHTML=notifications.map(n=>`<div class="notif-item ${n.unread?'unread':''}" onclick="markRead(this)"><div class="navi">${n.avi}</div><div><div class="nmsg">${n.msg}</div><div class="ntm">${n.time}</div></div></div>`).join('')||'<div style="padding:24px;text-align:center;color:var(--text3);font-size:13px;">कोई नई सूचना नहीं</div>';}
+function markRead(el){el.classList.remove('unread');updateBadge();}
+function updateBadge(){const c=document.querySelectorAll('.notif-item.unread').length;const b=document.getElementById('notifBadge');b.textContent=c;b.style.display=c?'flex':'none';}
+function openNotif(){document.getElementById('notifPan').classList.add('open');document.getElementById('overlay').classList.add('open');document.querySelectorAll('.notif-item.unread').forEach(el=>el.classList.remove('unread'));updateBadge();}
+function closeNotif(){document.getElementById('notifPan').classList.remove('open');document.getElementById('overlay').classList.remove('open');}
+function closeAll(){closeNotif();closeBizModal();}
+function renderActiveUsers(){const online=activeNames.slice(0,5+Math.floor(Math.random()*2));document.getElementById('activeUsers').innerHTML=online.map(n=>`<span class="upill"><span class="udot"></span>${n}</span>`).join('');}
+
+// ── RENDER POSTS ──
+function renderPosts(){
+  const q=document.getElementById('searchInp').value.trim().toLowerCase();
+  let filtered=posts.filter(p=>{const catOk=currentFilter==='all'||p.cat===currentFilter;const searchOk=!q||p.text.toLowerCase().includes(q)||p.name.toLowerCase().includes(q)||p.cat.includes(q);return catOk&&searchOk;});
+  if(sortMode==='top') filtered=[...filtered].sort((a,b)=>(b.likes+Object.values(b.reactions||{}).reduce((s,v)=>s+v,0))-(a.likes+Object.values(a.reactions||{}).reduce((s,v)=>s+v,0)));
+  else filtered=[...filtered].sort((a,b)=>{if(a.pinned&&!b.pinned)return -1;if(!a.pinned&&b.pinned)return 1;return b.time-a.time;});
+  document.getElementById('feedLabel').textContent=q?`"${q}" — ${filtered.length} नतीजे`:`${filtered.length} पोस्ट`;
+  const container=document.getElementById('postsContainer');
+  if(!filtered.length){container.innerHTML=`<div class="empty"><div class="big-e">🌾</div><h3>कोई पोस्ट नहीं मिली</h3><p>पहली पोस्ट आप करें!</p></div>`;return;}
+  container.innerHTML=filtered.map((p,idx)=>{
+    const m=catMeta[p.cat]||catMeta['खबर'];
+    const avi=avatarEmojis[p.id%avatarEmojis.length];
+    const aviBg=avatarBgs[p.id%avatarBgs.length];
+    const moodMap={खुश:'😄',चिंतित:'😟',उत्साहित:'🎉',आभारी:'🙏',गर्वित:'💪'};
+    const moodText=p.mood?`${moodMap[p.mood]||'😊'} ${p.mood} महसूस कर रहे हैं`:'';
+    const rxHTML=Object.entries(p.reactions||{}).filter(([,v])=>v>0).map(([e,v])=>`<div class="rxbubble ${p.votes&&p.votes['rx_'+e]?'rxd':''}" onclick="toggleReaction(${p.id},'${e}')">${e}<span class="rxcnt">${v}</span></div>`).join('');
+    const rxPickerHTML=EMOJI_SET.map(e=>`<span class="rpick" onclick="toggleReaction(${p.id},'${e}');document.getElementById('rp-${p.id}').classList.remove('open')">${e}</span>`).join('');
+    const cmtsHTML=p.comments.map(c=>`<div class="cmt-item"><div class="cavi">😊</div><div class="cbubble"><div class="cn">${escH(c.n)}</div><div class="ct">${escH(c.t)}</div><div class="ctm">${formatTime(c.time)}</div></div></div>`).join('');
+    const totalVotes=p.hasPoll?p.pollVotes.reduce((a,b)=>a+b,0):0;
+    const pollHTML=p.hasPoll?`<div class="poll-card"><div class="poll-q">📊 ${escH(p.pollQ)}</div>${p.pollOpts.map((opt,i)=>{const pct=totalVotes>0?Math.round(p.pollVotes[i]/totalVotes*100):0;const voted=p.votes&&p.votes['poll']!==undefined;return `<div class="poll-opt ${voted?'voted':''}" onclick="${voted?'':(`votePoll(${p.id},${i})`)}"><div class="pbar" style="width:${pct}%"></div><div class="plabel"><span>${escH(opt)}</span>${voted?`<span class="ppct">${pct}%</span>`:''}</div></div>`;}).join('')}<div style="font-size:11px;color:var(--text3);margin-top:6px;">कुल ${totalVotes} वोट</div></div>`:'';
+    return `<div class="pcard" style="animation-delay:${idx*0.05}s">
+      <div class="card-top-accent" style="background:linear-gradient(90deg,${m.accent},${m.bg})"></div>
+      ${p.pinned?`<div class="pinned-tag">📌 पिन की गई पोस्ट</div>`:''}
+      <div class="chead"><div class="pavi" style="background:${aviBg}">${avi}</div>
+      <div class="cmeta"><div class="pname">${escH(p.name)}</div><div class="psub"><span>${formatTime(p.time)}</span><span class="psep">•</span><span>शेरपुर गाँव</span></div></div>
+      <span class="cbadge" style="background:${m.bg};color:${m.color}">${m.emoji} ${p.cat}</span>
+      <button class="cmenu" onclick="sharePost(${p.id})">⋯</button></div>
+      ${moodText?`<div class="mood-tag">${moodText}</div>`:''}
+      <div class="cbody">${linkify(escH(p.text))}</div>
+      ${p.imgData?`<img class="cimg" src="${p.imgData}" alt="post image">`:''}
+      ${pollHTML}
+      ${rxHTML||p.likes>0?`<div class="rxrow">${rxHTML}<div style="position:relative"><button class="add-rx-btn" onclick="document.getElementById('rp-${p.id}').classList.toggle('open')">+</button><div class="rx-picker" id="rp-${p.id}">${rxPickerHTML}</div></div>${p.likes>0?`<span style="font-size:12px;color:var(--text3);margin-left:auto">${p.likes} पसंद</span>`:''}</div>`:''}
+      <div class="actbar">
+        <button class="abtn ${p.liked?'liked':''}" onclick="toggleLike(${p.id})"><span>${p.liked?'❤️':'🤍'}</span>${p.likes>0?p.likes+' ':''}पसंद</button>
+        <button class="abtn" onclick="toggleComments(${p.id})"><span>💬</span>${p.comments.length>0?p.comments.length+' ':''}टिप्पणी</button>
+        <button class="abtn" onclick="sharePost(${p.id})"><span>🔗</span>शेयर</button>
+      </div>
+      <div class="cmts-sec" id="cmts-${p.id}">${cmtsHTML}
+        <div class="cmt-inrow"><div class="cave-me">😊</div><input class="cinp" id="cinp-${p.id}" placeholder="टिप्पणी करें..." onkeydown="if(event.key==='Enter')addComment(${p.id})"><button class="csend" onclick="addComment(${p.id})">➤</button></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ── UTILS ──
+function escH(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function linkify(s){return s.replace(/#(\S+)/g,'<span style="color:var(--leaf);font-weight:600;cursor:pointer" onclick="searchTag(\'$1\')">#$1</span>');}
+function formatTime(ts){const d=Date.now()-ts;if(d<60000)return'अभी';if(d<3600000)return Math.floor(d/60000)+' मिनट पहले';if(d<86400000)return Math.floor(d/3600000)+' घंटे पहले';if(d<172800000)return'कल';return Math.floor(d/86400000)+' दिन पहले';}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800);}
+</script>
+</body>
+</html>
